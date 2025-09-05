@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Document Converter{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Document Converter Dashboard</h3>
+            </div>
+            <div class="card-body">
+                <p class="lead">Welcome to your document conversion dashboard. Convert your documents while preserving stamps and watermarks.</p>
+                
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="card text-center mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ total_documents }}</h5>
+                                <p class="card-text">Total Documents</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card text-center mb-3">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ recent_documents|length }}</h5>
+                                <p class="card-text">Recent Uploads</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <a href="{% url 'upload_document' %}" class="btn btn-primary btn-lg">
+                        <i class="bi bi-upload"></i> Upload New Document
+                    </a>
+                    <a href="{% url 'document_list' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-list"></i> View All Documents
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">Recent Documents</h4>
+            </div>
+            <div class="card-body">
+                {% if recent_documents %}
+                    <div class="list-group">
+                        {% for document in recent_documents %}
+                            <div class="list-group-item">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">{{ document.filename }}</h6>
+                                    <small>{{ document.uploaded_at|timesince }} ago</small>
+                                </div>
+                                <p class="mb-1">Converted to: {{ document.get_conversion_type_display }}</p>
+                                {% if document.converted_file %}
+                                    <small>
+                                        <a href="{% url 'download_document' document.id %}" class="text-success">
+                                            <i class="bi bi-download"></i> Download
+                                        </a>
+                                    </small>
+                                {% else %}
+                                    <small class="text-warning">Processing...</small>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="text-muted">No documents yet. Upload your first document to get started!</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">How to Use</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h5><i class="bi bi-upload text-primary"></i> 1. Upload</h5>
+                        <p>Upload your document in any supported format (PDF, DOC, DOCX, etc.)</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5><i class="bi bi-gear text-primary"></i> 2. Convert</h5>
+                        <p>Choose your target format and enable stamp preservation</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h5><i class="bi bi-download text-primary"></i> 3. Download</h5>
+                        <p>Download your converted document with stamps preserved</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

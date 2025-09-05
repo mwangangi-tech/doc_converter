@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Upload Document - Document Converter{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="mb-0">Convert Document</h2>
+            </div>
+            <div class="card-body">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_original_file" class="form-label">Document or Image to convert</label>
+                        {{ form.original_file }}
+                        {% if form.original_file.errors %}
+                            <div class="text-danger">{{ form.original_file.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">Supported formats: PDF, DOC, DOCX, JPG, JPEG, PNG, etc.</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Convert to:</label>
+                        <div>
+                            {% for choice in form.conversion_type %}
+                                <div class="form-check form-check-inline">
+                                    {{ choice.tag }}
+                                    <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                        {{ choice.choice_label }}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        {% if form.conversion_type.errors %}
+                            <div class="text-danger">{{ form.conversion_type.errors }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_quality" class="form-label">Conversion Quality</label>
+                        {{ form.quality }}
+                        {% if form.quality.errors %}
+                            <div class="text-danger">{{ form.quality.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">
+                            <strong>Standard:</strong> Basic conversion<br>
+                            <strong>Enhanced:</strong> Improved image processing<br>
+                            <strong>Premium:</strong> Professional layout with advanced features
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3 form-check form-switch">
+                        {{ form.preserve_stamps }}
+                        <label class="form-check-label" for="id_preserve_stamps">
+                            Preserve stamps/watermarks
+                        </label>
+                        <div class="form-text">Attempt to preserve any stamps or watermarks in the document during conversion.</div>
+                    </div>
+                    
+                    <div class="mb-3 form-check form-switch">
+                        {{ form.ocr_enabled }}
+                        <label class="form-check-label" for="id_ocr_enabled">
+                            Enable OCR (for images)
+                        </label>
+                        <div class="form-text">Extract text from images to create searchable documents.</div>
+                    </div>
+                    
+                    <div class="mb-3 form-check form-switch">
+                        {{ form.deskew_enabled }}
+                        <label class="form-check-label" for="id_deskew_enabled">
+                            Auto-deskew images
+                        </label>
+                        <div class="form-text">Automatically straighten skewed document images.</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'document_list' %}" class="btn btn-secondary me-md-2">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-gear"></i> Convert
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
